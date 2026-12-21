@@ -1,0 +1,81 @@
+# What not to do
+
+Each row was tried on a real project and rejected by the person judging it, usually on sight. "Said" is that person's remark, translated. The numbers are that project's.
+
+## Animation
+
+### Corrections added on top of clips
+
+The verdict that ended four rewritten versions: *"the more we change on top of the ready-made animations, the more it breaks"*, and a day later: *"apply interventions while disturbing the originals as little as possible, otherwise it looks more artificial after every one"*.
+
+| Do not | Said | Why it failed | Do instead |
+|---|---|---|---|
+| Hold feet, lift seats, pull hands to targets and cut turns at run time | "more artificial after every intervention" | each correction fought the clip's own motion | play the clip untouched; change clip, join, route or furniture |
+| Reach with a straight IK line, an arc, or a delayed slow reach | "the arm follows a stiff path, through his torso and the table" | a hand moving alone has no body behind it | a ready clip for the action, hand led only at the contact; or a plain eased reach if that is what was accepted |
+| Add a look-at or head bow before grasping | "bowing the head and stretching the arm straight out looks very mechanical" | an added pose with no weight shift | let the clip carry the head |
+| Use a clip against its grain (a twisted backward walk for a straight back step) | "the character bends, it looks very bad" | the clip's root travelled diagonally; straightening it bent the body | leave that action plain until a fitting clip exists, and ask for one |
+| Put an idle between two clips that already share a pose | "a sudden hand and arm adjustment before sitting and after standing" | the idle's arms were 13.5 cm away from both | join the two clips directly |
+| Cut a half-turn clip at 90 degrees | feet "very elastic", legs through each other | the cut left a foot in the air | play turn clips whole; use quarter-turn clips |
+| Cross-fade into crossed legs | "like a fixed state fading in", legs through each other | a blend takes each joint the shortest way and knows nothing of what lies between | give the limbs an order: body, leg over the knee, arms last |
+| Keep a held object world-upright | "always vertical, not like it is gripped" | the hand turns, the object does not | the object lies in the fist and leans with it |
+| Lead the hand to the prop's own grip point | arm flailing after every touch | the target moves with the hand once the prop is taken | lead it to a fixed copy of the place |
+| Lower the feet to the floor on a high seat | "bends too much, does not look good" | the legs are forced into a pose the clip never had | feet may hang on a bed |
+
+### Leg corrections (the one place a correction was allowed)
+
+Five versions were rejected in one evening. Each fault came from a correction, not from the clip.
+
+| Do not | Said | Why | Do instead |
+|---|---|---|---|
+| Rotate the whole body in a turn, planted foot included | "like sliding", "not really stepping on the floor" | the boot was dragged 15 cm and turned 100 degrees | walk on a straight line, bend the line under the body |
+| Lock the planted foot flat until it lifts | "the foot fixed to the floor looks bad" | no heel roll | the heel peels off as the hip passes over |
+| Hold a foot and release it in one frame | "it shakes", "it flies, goes to different places" | the released foot caught up 8 to 12 cm in a frame | do not hold; keep the join's offset and return it over the next step |
+| Give the knee a target point | "the leg bends in a strange way" | the knee broke sideways in a turn | turn the whole leg first, then bend the knee on its own hinge |
+| Pull the foot 5 mm on a nearly straight leg | "the knees jump just as the foot lands" | on these legs 5 mm at the foot was 8 degrees at the knee | give the height to the body, and let the body take it slowly |
+| Compute the knee's forward direction from the root | "as if it vanishes and comes back" | the direction flipped for one frame when the leg straightened | take it from where the foot points |
+| Let the body take the height of the lower foot at once | "shakes on every step" | thick soles: 13 mm per step straight into the hips | feet at once, body over 0.25 s |
+| Change the hips' velocity within one frame at weight change, turn end or last step | shaking, a jump of 14 mm at the hips | no smoothing anywhere on the hip path | smooth the hip path (0.07 s), ease joins (0.2 s), cap the change of velocity |
+| Tie the stop to one foot | shuffling walk | strides shortened to 66 % | stop on whichever foot fits |
+| Tune one character and ship | a fix for the knees shook another body | builds and soles differ | measure every character after every change |
+
+### Process
+
+| Do not | What happened | Do instead |
+|---|---|---|
+| Judge a walk by foot slide alone | slide was fine while the knee jumped 8 degrees | compare the knee with the clip's own knee, frame by frame |
+| Film from a camera tied to the hips | its sway hid the shaking; once the camera was steadied the reviewer saw it at once | damped camera on a pre-recorded path |
+| Trust a viewer that samples one frame a second | it called a 0.4 cm foot "sliding" and missed nothing that shook | give it slowed clips or dense frame sheets, and check each claim against frames |
+| Tune inside the engine | one try took two minutes | record the raw motion once, tune outside in seconds |
+| Measure only where you expect the fault | hands entered the thighs while standing; the check only ran when the hips were low | measure the whole run |
+| Add a `//` comment in the middle of a line by scripted replace | the rest of the line was swallowed; it compiled, and the character walked 27 cm off its mark (three times) | put comments on their own line; re-run the trace after any scripted edit |
+| Edit source files while a play run is in progress | the run recompiled or hung | wait for the run to end |
+| Show a new version without the old one beside it | "the old animations were better", with two old versions to choose from | cut all versions side by side, normal and half speed |
+
+## Modelling
+
+| Do not | Said | Why | Do instead |
+|---|---|---|---|
+| Reuse another character's tables of numbers | "does not resemble at all", five rejections | the scripts were carried over, the order of work was not | start every table empty and read it off this sheet |
+| Paint before the form stands | form judged through paint | colour hides shape errors | grey clay until four views and close-ups agree |
+| Answer with an overlap score | "the drawing is independent of the measurements, there is a big difference" | a silhouette cannot see a face | close-up pairs of eye, nose, mouth, ear |
+| Tune a first clay that scores 0.95 | several passes with no gain | the sheet was never fully read | go back and measure the sheet |
+| Change many things in one pass | no way to tell what helped | | the three worst differences, nothing else |
+| Patch an old head in a long conversation | it never converged | old assumptions stay in context | a fresh worker, an empty folder, a written brief |
+| Build one drawn edge from two shapes | "a ring forms round the head" | neck ring and V were separate | one curve per drawn edge |
+| Compute band, button strip and hem separately | "the lines do not connect with each other" | each had its own maths | one function for geometry and paint |
+| Stretch cloth as one surface | "very flat, it should be more curved" | no fall-back between and under forms | cloth drops into the gaps |
+| Place buttons by eye | "the buttons stick out", lowest one too low | guessed | read place and thickness off the sheet |
+| Stop when the silhouette matches | elbow, crotch and trouser-back creases named one by one | the reviewer compares detail by detail | read every crease as its own line |
+| Centre the profile view | "built far too upright" | the spine's curve was averaged away | take the spine from the profile |
+| Leave the cuff off the wrist | "hands cut off from the arms" | a visible gap | the cuff closes over the wrist |
+| Accept a sheet on its own | a new character looked like a second copy of another | same nose, lids, brows, hair colour and shirt | compare with all sheets first; offer several drawings |
+| Model a head from the body sheet | face too small to measure | | a separate head sheet |
+| Copy the sheet's light direction into the paint | | it fights the game's light | paint only shadows that come from form |
+| Leave the drawn shadows out | flat face however right the shape | sockets, nose sides, under-lip, neck and ear too light | paint them (31 layers against 15) |
+| Let a rolled cuff and the arm under it follow different bones | "the arm shows through the clothes at the elbow" when seated | at a bent elbow the arm mesh pokes through the cuff | bind the arm near the cuff to the forearm only, do not draw the part under the cuff, and test it seated |
+| Rebuild a chosen generated model from scratch | rejected the same evening | the generated look was the look they chose | clean reconstruction at the same positions, same look |
+| Use store-bought characters as a base or example, or give them to an AI tool | | the licence of the pack used here forbade it; check each asset's own | build from the approved sheets |
+
+## Reporting
+
+- Do not report "done" for something nobody looked at. Say which frames you checked and what was not checked.
