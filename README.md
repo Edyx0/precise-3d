@@ -19,6 +19,7 @@ Clips that look right alone can still produce visible faults where they meet and
 | A pop where two clips meet | Clips join only at a moment where their poses already meet, found from foot and body data |
 | Arms twitch before sitting; hands pass through the thighs; shoes hang in the air on a seat | Arms hold the standing pose through the first half second of the sit; the seat is built to the body's measurements |
 | Legs pass through each other when crossing, or through furniture when turning | Limbs move in a set order instead of a blend; room for the turn is left in front of the seat |
+| Hands float above the thighs, everyone sways in step, all faces look the same | Calm idles with a time of their own per person, a resting clip made again for the body, looks and faces written line by line |
 | A model "does not look like the drawing" although its outline matches | The drawing is measured before any modelling, the form is judged in grey, and close-up pairs replace the outline score |
 | Each fix breaks something else | One change at a time, measured on every character, shown beside the previous version |
 
@@ -83,12 +84,15 @@ Tuning by hand solves the seat. What it leaves are the jolts where a walk or a t
 | [SKILL.md](SKILL.md) | Entry point for an agent: when to use the skill, the order of work, the hard rules |
 | [references/dont.md](references/dont.md) | What was tried and rejected, what the reviewer said, why it failed, what replaced it |
 | [references/modelling.md](references/modelling.md) | From a drawn sheet to a head and a body |
-| [references/animation.md](references/animation.md) | Joins, walking, turning, sitting, props and the face |
+| [references/animation.md](references/animation.md) | Joins, walking, turning, sitting and props |
+| [references/seated-scene.md](references/seated-scene.md) | People sitting and talking: seating, idles, hands that touch, looks, reactions, camera |
+| [references/face.md](references/face.md) | Face keys, expressions that come and go, speech from the written line |
 | [references/measure.md](references/measure.md) | What to record every frame and how to read it |
 | [references/foot-slide.md](references/foot-slide.md) | Inspecting foot slide in a GLB with Motion Ground |
 | [references/worker-brief.md](references/worker-brief.md) | Brief template for handing one head or body to a fresh agent |
 | [tools/sheet_tools.py](tools/sheet_tools.py) | Gridded crops of a drawing, drawing-and-model pairs, outline overlap, colour at named points |
-| [tools/trace_check.py](tools/trace_check.py) | Shaking, off-curve joints and planted-foot travel from a per-frame CSV |
+| [tools/trace_check.py](tools/trace_check.py) | Shaking, off-curve joints, planted-foot travel, the calm part of a clip and shared sway from a per-frame CSV |
+| [tools/face_keys.py](tools/face_keys.py) | Blender: adds eleven expression keys to a finished head, sized by its own mouth, brows and lids |
 | [tests/four-way](tests/four-way/README.md) | The comparison with Motion Ground: films, tables, harness |
 
 Start with `references/dont.md` to see which fixes failed, why, and what replaced them.
@@ -116,6 +120,14 @@ Reading a per-frame trace (`t`, then `NAME_x`, `NAME_y`, `NAME_z` per point, in 
 python3 tools/trace_check.py jerk  run.csv hips            # shaking and pops
 python3 tools/trace_check.py rough run.csv kneeL --top 7   # a joint leaving its smooth curve
 python3 tools/trace_check.py slide run.csv toeL --usual    # travel of a planted foot per stance
+python3 tools/trace_check.py calm  clip.csv handL handR    # the part of a clip to cut an idle from
+python3 tools/trace_check.py sync  a.csv b.csv             # do two people sway together
+```
+
+Adding expression keys to a head (needs Blender; the input file is not changed):
+
+```sh
+Blender -b --factory-startup --python tools/face_keys.py -- in.blend out.blend Head Brows --sheet looks/
 ```
 
 Measuring a character sheet:

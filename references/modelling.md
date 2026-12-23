@@ -65,7 +65,7 @@ Look at the pictures, write down the three worst differences, fix exactly those,
 ### 8. Join, then look in the engine's light
 
 - Head, body, bones and face shapes are joined by one script. If head and body were given the same pixel scale, axis and neck ring from the start, no hand correction is needed.
-- Face shapes that were enough for a game: blink left and right, brow raise, brow frown, jaw open. Lids must meet without a gap, and the mouth needs a dark inside.
+- Face shapes to start with: blink left and right, brow raise, brow frown, jaw open. Lids must meet without a gap, and the mouth needs a dark inside. They carry a walk and a short sentence. A conversation needs smile, sorrow, pressed lips, wide and round mouth, sad and single brows, wide and narrowed eyes: [face.md](face.md) and `tools/face_keys.py` add them to a finished head.
 - Check hands, collar and armpit under a sit clip, a walk clip and a talk clip, in the game's own light. Shadows are darker there than in the comparison renders.
 
 ## What the body adds
@@ -105,6 +105,8 @@ When the starting point is a generated mesh the reviewer chose (a building, a pr
 
 Seen on this project; each is a place to look, not a rule.
 
+- Write down which source file the body in the game came from, in the character's folder. An export from an earlier file has the same names and another unwrap, and the clothes come out as patches.
+- An asset is renamed after its file. A script that looked for a clip by the name it had given it found nothing and left the animation set half built.
 - When a body's rest pose changes, the engine keeps the old skeleton. Empty the avatar description in the import settings before re-importing.
 - An animator that culls when off screen applies no pose in a headless test. Set it to always animate.
 - Keep hand-set normals of skin and hair on export.

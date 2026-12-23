@@ -10,7 +10,7 @@ Every frame, after animation and any correction, write one row:
 t,hips_x,hips_y,hips_z,head_x,head_y,head_z,footL_x,footL_y,footL_z,footR_x,footR_y,footR_z,kneeL,kneeL_clip,...
 ```
 
-Positions in metres in world space, time in seconds, angles in degrees. Add what the fault needs: hands, the state name, the knee angle after correction and the clip's own knee angle on the same frame.
+Positions in metres in world space, time in seconds, angles in degrees. One file per person. Add what the fault needs: hands, the state name, the knee angle after correction and the clip's own knee angle on the same frame.
 
 Record the **raw** motion once (clip only, no corrections) next to the corrected one. Tuning against a recorded run outside the engine takes seconds; a try inside it took two minutes.
 
@@ -22,6 +22,8 @@ Record the **raw** motion once (clip only, no corrections) next to the corrected
 python3 tools/trace_check.py jerk  run.csv hips          # shaking and pops
 python3 tools/trace_check.py rough run.csv kneeL --top 7 # a joint leaving its smooth curve
 python3 tools/trace_check.py slide run.csv footL         # travel of a planted foot per stance
+python3 tools/trace_check.py calm clip.csv handL handR   # the part of a clip to cut an idle from
+python3 tools/trace_check.py sync a.csv b.csv        # do two people sway together
 python3 tools/trace_check.py selftest
 ```
 
@@ -61,6 +63,9 @@ For an exported GLB walk, see [foot-slide.md](foot-slide.md).
 - **Pops.** A major bone's rotation per frame during a transition above 8 degrees *and* above 1.5 times the fastest that bone moves elsewhere in the same run. A plain "3 times the median" flags the walk clip's own knee swing.
 - **Through each other.** Distance of hands to thighs, of the lower legs to each other, of skin to furniture boxes, over the **whole** run. A check that only ran while seated missed hands entering the thighs while standing.
 - **Arrival.** Distance and angle to the mark when the character stops. Within 5 cm was the working limit; a few millimetres is reachable.
+- **Hands at rest.** Middle of the palm (between wrist and middle knuckle) to the nearest cloth, per body and clip: 3 to 5 cm touches, 7 to 9 cm was seen as floating. Distance alone also accepts the side and the underside of the leg, so read the height over the upper side as well.
+- **Together.** `trace_check.py sync`: do two people breathe in step? 0.77 to 0.86 was seen as swaying together.
+- **Heads apart.** The smallest distance between two heads over a whole conversation. 35 to 42 cm read as overlapping.
 - **Seat.** Gap between hips and seat, rise and fall of the hips once seated, how far the soles leave the floor.
 - **Frame sheet.** A dump of 24 frames looked at one by one. A half-transparent doubled leg in a blurred frame means a jump inside that frame.
 

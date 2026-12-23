@@ -16,11 +16,14 @@ When a movement looks wrong, the order of things to change is:
 
 Never the pose of the arms, spine or head. If no clip fits, ask for one. Do not synthesise the motion.
 
+One exception, made outside the game and once per body: a resting clip whose palms hang above the thighs on this build ([seated-scene.md](seated-scene.md), section 3). The trunk, the legs and the head stay the clip's own, and nothing is pulled while the game runs.
+
 ## Labelling a clip library
 
 - Label each clip from a **time profile** (where the hips and hands are, second by second), not from one total. A clip first labelled "gets up and walks" turned out to walk, sit down and then drink seated; six seconds of it were usable.
 - Record for each clip: length, whether it loops, standing or seated, which body parts act, start and end pose, hand positions at the moments that matter, and where it is used.
 - Note which clips share a start or end pose. Those are the ones that can join.
+- For a seated clip, record per body how far the palms are from the cloth. The same clip rests on one body and hangs in the air on another.
 
 ## Joins
 
@@ -86,6 +89,7 @@ From [Motion](https://github.com/egebese/motion)'s stride study, and consistent 
 - The sit clip begins with the fingers inside the thigh (5.5 to 6.4 cm on these bodies). Keep the arms in their standing pose through the back step and the first 0.5 s of sitting, then pass to the clip over 0.4 s. Held longer than 0.6 s the hands come down through the lap instead.
 - Feet do not have to reach the floor on a high seat such as a bed. Forcing them down bent the legs badly.
 - After sitting the hips must not bob. A rise of 3.6 cm after landing read as "clipping into place"; 1 to 2 cm passed.
+- Several people sitting and talking (where they sit, idles, resting hands, who looks at whom): [seated-scene.md](seated-scene.md).
 
 ## Hands and props
 
@@ -101,10 +105,12 @@ From [Motion](https://github.com/egebese/motion)'s stride study, and consistent 
 - Blink every 2.5 to 5.5 s, sometimes twice. Move the brows a little every 5 to 11 s while idle.
 - Reactions (surprise, doubt, frown) play **before** the line they belong to.
 - Match face shapes by name per head. A character never blinked because the code looked for another naming scheme.
+- One part of the program owns a face. While an old rig's face was copied onto the new body every frame, the new one's own expressions never showed.
+- Expressions, speech and the keys they need: [face.md](face.md).
 
 ## Layers that worked
 
-As the system stood after the first accepted version (it has been reworked since; check before copying it). Base layer for the body; a gesture layer masked to the upper body so that talk gestures play over standing or sitting; a head layer; one layer per hand for grips; a thin breathing layer. Play part of a clip by starting a state at a time offset; use two states of the same clip when the second part must start elsewhere. A mirrored state gives the other hand's version.
+As the system stood after the first accepted version (it has been reworked since; check before copying it). Base layer for the body; a gesture layer masked to the upper body so that talk gestures play over standing or sitting; a head layer; one layer per hand for grips; a thin breathing layer. Play part of a clip by starting a state at a time offset; use two states of the same clip when the second part must start elsewhere. A mirrored state gives the other hand's version. Added later: a level pose on the head layer for seated people, so that a look starts from the middle, and a place in time and a speed per person for the resting and the breathing clip.
 
 ## Filming it for review
 

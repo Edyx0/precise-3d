@@ -1,6 +1,6 @@
 ---
 name: precise-3d
-description: Build a 3D character that matches its approved drawing detail by detail, and make ready-made animation clips play on it without sliding feet, shaking, pops or limbs passing through each other. Use when modelling a head or body from a character sheet in Blender by script, when joining walk, turn, sit and prop clips in a game engine, when a reviewer says a model "does not look like the drawing" or a movement "shakes", "slides" or "looks artificial", and before showing either to the person who judges it.
+description: Build a 3D character that matches its approved drawing detail by detail, and make ready-made animation clips play on it without sliding feet, shaking, pops or limbs passing through each other. Use when modelling a head or body from a character sheet in Blender by script, when joining walk, turn, sit and prop clips in a game engine, when a reviewer says a model "does not look like the drawing" or a movement "shakes", "slides" or "looks artificial", when people who sit and talk look stiff, sway in step, or all show the same face, and before showing either to the person who judges it.
 ---
 
 # precise-3d
@@ -36,12 +36,14 @@ Follow [references/animation.md](references/animation.md). The short form:
 1. The clip is already good. Measure it raw before adding anything.
 2. Join clips only where their poses already meet. Find that moment from foot and body data, not by eye.
 3. When something looks wrong, change the clip, the join, the route or the furniture. Do not correct the pose.
-4. One correction to the pose survived review: the legs, so that a planted foot stays put. The foot goes to its place at once; the body follows slowly. Three smaller exceptions are in `references/animation.md`: the arms hold their standing pose into a sit, a hand is led at the moment of contact, and grips are posed to the fingers.
-5. For an action with a hand (take, put, drink), look for a ready clip first and lead the hand only at the moment of contact. If no clip fits, ask for one.
+4. One correction to the pose survived review: the legs, so that a planted foot stays put. The foot goes to its place at once; the body follows slowly. Smaller exceptions are in `references/animation.md` and `references/seated-scene.md`: the arms hold their standing pose into a sit, a hand is led at the moment of contact, grips are posed to the fingers, and a resting clip whose hands hang in the air is made again for that body, outside the game.
+5. Several people sitting and talking: [references/seated-scene.md](references/seated-scene.md). Seating first, then calm idles with a time of their own for each person, hands that touch, and looks and faces written line by line.
+6. Expressions and speech: [references/face.md](references/face.md); `tools/face_keys.py` adds the keys to a finished head.
+7. For an action with a hand (take, put, drink), look for a ready clip first and lead the hand only at the moment of contact. If no clip fits, ask for one.
 
 ## Measuring
 
-[references/measure.md](references/measure.md) describes the per-frame trace and how to read it with `tools/trace_check.py` (`jerk`, `rough`, `slide`). Measure in seconds, render last.
+[references/measure.md](references/measure.md) describes the per-frame trace and how to read it with `tools/trace_check.py` (`jerk`, `rough`, `slide`, `calm`, `sync`). Measure in seconds, render last.
 
 For foot slide in an exported GLB walk, [references/foot-slide.md](references/foot-slide.md) explains how to use [Motion Ground](https://github.com/egebese/motion) as an inspector, and where it should not be trusted.
 

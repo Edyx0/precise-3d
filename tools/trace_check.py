@@ -4,6 +4,8 @@ The trace is a CSV with a header: a time column `t` (seconds) and, per point, th
 (hips, head, footL, footR, ...). Any other column (a knee angle in degrees, say) can be read with `rough`.
 
   trace_check.py jerk  TRACE POINT [--warn 3.5]         change of velocity from one frame to the next, in mm, scaled to 60 fps
+  trace_check.py calm  TRACE POINT [POINT ...] [--seconds 7]   the part of a clip where these points rest, for cutting an idle
+  trace_check.py sync  TRACE TRACE [--up y]             do two people breathe and sway together (needs head and hips in both)
   trace_check.py rough TRACE COLUMN [--top 7]           how far each sample lies off a smooth curve through its neighbours
   trace_check.py slide TRACE FOOT [--up y] [--lift 0.02] [--slow 0.3] [--usual]
                                                         horizontal travel of a foot while it is low and slower than --slow m/s, per stance;
@@ -96,6 +98,30 @@ def opt(a, name, default):
     return type(default)(a[a.index(name) + 1]) if name in a else default
 
 
+def calm(t, points, seconds):
+    """Where a clip rests: the window whose fastest half second is slowest, over all the points given. Returns its start, that speed (m/s) and the speed of every half second."""
+    edges = np.arange(t[0], t[-1] + 1e-6, 0.5)
+    travelled = [np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))] for p in points]
+    speed = np.max([np.diff(np.interp(edges, t, way)) / 0.5 for way in travelled], axis=0)
+    n = max(1, int(round(seconds / 0.5)))
+    assert len(speed) >= n, 'the clip is shorter than the window'
+    worst = [speed[i:i + n].max() for i in range(len(speed) - n + 1)]
+    return edges[int(np.argmin(worst))], min(worst), list(zip(edges, speed))
+
+
+def sync(t, a, u, b, piece=10.0, still=0.02):
+    """Do two people breathe and sway together? a and b are the height of the head over the hips. Correlation of its slow part (0.3 to 5 s) in pieces in which neither
+    turns or leans (stays within `still` metres). Heights, because people who face different ways sway along different axes."""
+    grid = np.arange(max(t[0], u[0]), min(t[-1], u[-1]), 1 / 30.0)
+    def slow(time, h):
+        h = np.interp(grid, time, h)
+        mean = lambda n: np.convolve(np.pad(h, n, 'edge'), np.ones(n) / n, 'same')[n:-n]
+        return mean(9) - mean(151)
+    x, y, n = slow(t, a), slow(u, b), int(piece * 30)
+    pieces = [(x[i:i + n], y[i:i + n]) for i in range(0, len(grid) - n + 1, n)]
+    return [float(np.corrcoef(p, q)[0, 1]) for p, q in pieces if max(np.abs(p).max(), np.abs(q).max()) < still]
+
+
 def main(a):
     if a[0] == 'selftest':
         return selftest()
@@ -121,6 +147,15 @@ def main(a):
             all_mm.append(mm)
             print('%s on the ground %.2f to %.2f s: travels %.1f mm' % (a[2], s, e, mm))
         print('median %.1f mm, worst %.1f mm over %d stances' % (np.median(all_mm), max(all_mm), len(all_mm)) if all_mm else 'no stance found: check --up, --lift and --slow')
+    elif a[0] == 'calm':
+        seconds, names = opt(a, '--seconds', 7.0), [n for n in a[2:] if n + '_x' in d]
+        start, worst, slices = calm(t, [point(d, n) for n in names], seconds)
+        print('calmest %.1f s of %s: %.2f to %.2f s, fastest half second %.1f cm/s' % (seconds, ' '.join(names), start, start + seconds, worst * 100))
+        print('cm/s per half second: ' + ' '.join('%.1f:%.0f' % (at, v * 100) for at, v in slices))
+    elif a[0] == 'sync':
+        e, up = load(a[2]), opt(a, '--up', 'y')
+        c = sync(t, d['head_' + up] - d['hips_' + up], e['t'], e['head_' + up] - e['hips_' + up])
+        print('together: median %.2f over %d quiet pieces of 10 s (%s)' % (np.median(c), len(c), ' '.join('%.2f' % v for v in c)) if c else 'no quiet piece of 10 s')
     else:
         sys.exit(__doc__)
 
@@ -145,6 +180,13 @@ def selftest():
     assert not list(stances(t, dipped)) and len(list(stances(t, dipped, usual=True))) >= 3
     assert spacing(np.array([10, 77, 144, 211])).startswith('every 67')
     assert spacing(np.array([120])).startswith('one or two')
+    rest = np.stack([0.02 * np.sin(np.arange(1200) / 60.0), np.zeros(1200), np.where((np.arange(1200) > 200) & (np.arange(1200) < 500), 0.2 * np.sin(np.arange(1200) / 8.0), 0)], 1)
+    start, worst, _ = calm(np.arange(1200) / 60.0, [rest], 7)
+    assert start >= 8 and worst < 0.03, 'the calm part starts after the gesture has ended'
+    long = np.arange(1800) / 60.0
+    breath = lambda phase, rate: 0.6 + 0.004 * np.sin(long * 1.6 * rate + phase)
+    assert np.median(sync(long, breath(0, 1), long, breath(0, 1))) > 0.99, 'the same clip started together'
+    assert abs(np.median(sync(long, breath(0, 1), long, breath(2, 1.2)))) < 0.6, 'each at a time and speed of his own'
     import io
     import os
     import tempfile

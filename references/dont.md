@@ -19,6 +19,15 @@ The verdict that ended four rewritten versions: *"the more we change on top of t
 | Cross-fade into crossed legs | "like a fixed state fading in", legs through each other | a blend takes each joint the shortest way and knows nothing of what lies between | give the limbs an order: body, leg over the knee, arms last |
 | Keep a held object world-upright | "always vertical, not like it is gripped" | the hand turns, the object does not | the object lies in the fist and leans with it |
 | Lead the hand to the prop's own grip point | arm flailing after every touch | the target moves with the hand once the prop is taken | lead it to a fixed copy of the place |
+| Give everyone the same idle, or one breathing layer started together | "they all sway at the same time" | same clip, same start, same speed | another start and speed (0.9 to 1.1) per person |
+| Use a resting clip as it is on another build | "the hands stand in the air in a strange place" | palms 5 to 9 cm above the cloth | another clip whose hands touch, or the clip made again for that body, outside the game |
+| Play a pose clip of two frames | "it trembles here and there" | it loops thirty times a second | speed 0 |
+| Cut an idle where it is convenient | the same jerk every 7.5 s | it began in the tail of a gesture | take the calmest window (`trace_check.py calm`) |
+| Start the expression with the cut | "everybody starts the expression after entering the scene" | cut and look on the same beat, the face needs a third of a second | the cut finds it half way ([face.md](face.md)) |
+| Hang a blanket over the arm of the couch somebody sits against | "his arm goes into the blanket" | the furniture was dressed before anybody sat | dress it after, or move the blanket, not the arm |
+| Turn a seated person's trunk with the look | hands slid 15 cm over the knees | a tenth of the look went to the trunk | head and eyes only |
+| Look from the clip's own head pose | the neck broke sideways | the clip already looked 60 degrees the other way | a level head on a layer of its own |
+| Seat three people side by side and let them talk | "they overlap", "the looks are not natural" | 90 degrees to a neighbour's face, 35 cm between heads | seat them so that a look is within 50 degrees |
 | Lower the feet to the floor on a high seat | "bends too much, does not look good" | the legs are forced into a pose the clip never had | feet may hang on a bed |
 
 ### Leg corrections (the one place a correction was allowed)
@@ -50,6 +59,16 @@ Five versions were rejected in one evening. Each fault came from a correction, n
 | Add a `//` comment in the middle of a line by scripted replace | the rest of the line was swallowed; it compiled, and the character walked 27 cm off its mark (three times) | put comments on their own line; re-run the trace after any scripted edit |
 | Edit source files while a play run is in progress | the run recompiled or hung | wait for the run to end |
 | Show a new version without the old one beside it | "the old animations were better", with two old versions to choose from | cut all versions side by side, normal and half speed |
+
+## Faces
+
+| Do not | Said | Why | Do instead |
+|---|---|---|---|
+| Pick moods at random, or one for the whole scene | "they look the same whatever happens, they react alike" | nobody answers anybody | write each face for each line; the listener answers before the next line |
+| Hold an expression until the next line | "good, but artificial; it stays on one expression too long" | a real face peaks for about a second | quick start, short peak, then a trace that is never still |
+| Move only the jaw | "the mouth movements are very subtle" | 6 mm of jaw and nothing else | vowel shapes, lips shut on m, b and p |
+| Judge an expression on a close-up sheet | clear there, gone in the scene | the shot is three metres away | render it in the shot's own framing |
+| Add a frown to a head drawn with sad brows | anger looked like sorrow | the drawn slope stays under the frown | take the slope out first |
 
 ## Modelling
 
