@@ -60,7 +60,7 @@ Clips hold the hips at different places relative to the body's root. A cross-fad
 - **Fix.** Compute the walk on a straight line, then bend the line under the body. A foot stays where it landed on the line. With nothing else added the slide falls from 4.2 cm to 1 to 2 cm.
 - Smooth the route: swing wide before a door, start turning before the corner.
 - The hips face the middle between the rear and the front foot. Facing only forward twists the trailing leg by 46 degrees. The head enters a turn first.
-- Height comes from the lower foot. **The feet take it at once, the body over about 0.25 s.** When the body took it at once too, a character in thick-soled boots shook on every step (13 mm per step against 3 mm in flat shoes).
+- Height comes from the foot that stands, never from the one in the air, even where its toe dips through the floor. To find this fault, log the height of each foot in the mixed clip beside the final one; a check for sliding shows nothing, because the foot goes straight up. **The feet take the height at once, the body over about 0.25 s.** When the body took it at once too, a character in thick-soled boots shook on every step (13 mm per step against 3 mm in flat shoes).
 - When weight moves from one foot to the other, the hips follow the same path smoothed over about 0.07 s. The feet stay where they are and the leg closes the few millimetres between.
 - Limit how fast the hips' velocity may change (10 m/s² here). It removed the hardest moments without visible lag.
 - If the toe would go into the floor, bend the shoe at the ball of the foot. The leg does not move.

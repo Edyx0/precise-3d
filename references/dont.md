@@ -38,6 +38,7 @@ Five versions were rejected in one evening. Each fault came from a correction, n
 |---|---|---|---|
 | Rotate the whole body in a turn, planted foot included | "like sliding", "not really stepping on the floor" | the boot was dragged 15 cm and turned 100 degrees | walk on a straight line, bend the line under the body |
 | Lock the planted foot flat until it lifts | "the foot fixed to the floor looks bad" | no heel roll | the heel peels off as the hip passes over |
+| Lift both feet by one height, taken from the lowest point of either | "his foot trembles when he comes over" | while a walk is mixed down into standing, the toe of the passing foot points 3.8 cm through the floor. It lifted the standing foot by 4.2 cm too, and that knee bent 14, 44, 3 degrees within 0.4 s | take the height from the foot that stands. A swinging foot that dips clears the floor with its own knee, starting softly over about 5 mm: 4.2 cm became 0.9 |
 | Hold a foot and release it in one frame | "it shakes", "it flies, goes to different places" | the released foot caught up 8 to 12 cm in a frame | do not hold; keep the join's offset and return it over the next step |
 | Give the knee a target point | "the leg bends in a strange way" | the knee broke sideways in a turn | turn the whole leg first, then bend the knee on its own hinge |
 | Pull the foot 5 mm on a nearly straight leg | "the knees jump just as the foot lands" | on these legs 5 mm at the foot was 8 degrees at the knee | give the height to the body, and let the body take it slowly |
@@ -84,13 +85,15 @@ Five versions were rejected in one evening. Each fault came from a correction, n
 | Compute band, button strip and hem separately | "the lines do not connect with each other" | each had its own maths | one function for geometry and paint |
 | Stretch cloth as one surface | "very flat, it should be more curved" | no fall-back between and under forms | cloth drops into the gaps |
 | Place buttons by eye | "the buttons stick out", lowest one too low | guessed | read place and thickness off the sheet |
+| Judge a jaw by its outline and its paint | "there are slight bumps and lumps on her chin" | dark paint under the jaw had hidden crowded rows of points and a fold of 53 degrees at the neck; they showed once the paint was clean | glossy grey clay under raking light, then even rows and smooth inside the drawn outline |
 | Stop when the silhouette matches | elbow, crotch and trouser-back creases named one by one | the reviewer compares detail by detail | read every crease as its own line |
 | Centre the profile view | "built far too upright" | the spine's curve was averaged away | take the spine from the profile |
 | Leave the cuff off the wrist | "hands cut off from the arms" | a visible gap | the cuff closes over the wrist |
 | Accept a sheet on its own | a new character looked like a second copy of another | same nose, lids, brows, hair colour and shirt | compare with all sheets first; offer several drawings |
 | Model a head from the body sheet | face too small to measure | | a separate head sheet |
 | Copy the sheet's light direction into the paint | | it fights the game's light | paint only shadows that come from form |
-| Leave the drawn shadows out | flat face however right the shape | sockets, nose sides, under-lip, neck and ear too light | paint them (31 layers against 15) |
+| Leave the drawn shadows out | flat face however right the shape | sockets, nose sides, under-lip and ear too light | paint them (31 layers against 15) |
+| Paint the shadow the jaw throws on the neck | "the places on her chin that should be shadow are paint" | from the front it passes for shadow; when the head or the light turns, an orange stain stays under the chin | plain skin from the jaw's edge down, the shadow comes from the light |
 | Let a rolled cuff and the arm under it follow different bones | "the arm shows through the clothes at the elbow" when seated | at a bent elbow the arm mesh pokes through the cuff | bind the arm near the cuff to the forearm only, do not draw the part under the cuff, and test it seated |
 | Rebuild a chosen generated model from scratch | rejected the same evening | the generated look was the look they chose | clean reconstruction at the same positions, same look |
 | Use store-bought characters as a base or example, or give them to an AI tool | | the licence of the pack used here forbade it; check each asset's own | build from the approved sheets |
