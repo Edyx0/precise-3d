@@ -27,6 +27,14 @@ It does not cover physics, uneven ground, crowds, or generating motion that no c
 
 ## Results
 
+### A head from its drawing
+
+![The drawing, the first model and the final one](media/head_before_after.jpg)
+
+Both heads were made after the same drawing. The one on the right followed the rules in [references/modelling.md](references/modelling.md).
+
+### Around a seat
+
 The route: walk up to a seat, stop, turn round, sit, get up, walk off. Two characters, three versions, the same clips and the same camera.
 
 - **Untuned.** A plain Animator controller: one state per clip, root motion on, a fixed 0.25-second cross-fade, the body moved onto its mark before the turn.
