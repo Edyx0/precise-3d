@@ -33,6 +33,8 @@ It does not cover physics, uneven ground, crowds, or generating motion that no c
 
 Both heads were made after the same drawing. The one on the right followed the rules in [references/modelling.md](references/modelling.md).
 
+![The first head and the final one from all sides](media/head_turn.gif)
+
 ### Around a seat
 
 The route: walk up to a seat, stop, turn round, sit, get up, walk off. Two characters, three versions, the same clips and the same camera.
