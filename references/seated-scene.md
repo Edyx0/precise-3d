@@ -9,7 +9,7 @@ Three people sat 63 cm apart on one couch, all facing the television. To look at
 - Put people where each can see the others within about 50 degrees of straight ahead: one in an armchair at an angle, an empty cushion between the two on the couch, one standing in the doorway.
 - Then measure the smallest distance between two heads over the whole scene. It went from 35 and 42 cm to 168 and 108 cm, and the remark "they overlap" stopped.
 - Fix the seating with still pictures from the chosen cameras. It costs seconds; a film costs minutes.
-- At a table, seat each body by its **belly**, not by the chair. All four of ours had been given the same place on the chair, and their hips stood at the table's edge: the trunks were 11 to 17 cm inside the wood. The slim boy needed 5 cm, the biggest man 25. Skin the body in its seated pose, take the vertices at the height of the table top, arms left out, and move the seat back until the foremost one is 2 to 4 cm before the edge. Then draw the chair out until its back is behind the elbows (12 cm here).
+- At a table, seat each body by its **belly**, not by the chair. Five of ours had been given the same place on the chair, and their hips stood at the table's edge: the trunks were 1, 11, 12, 18 and 23 cm inside the wood. The slim boy had to go back by 5 cm, the biggest man by 25. Skin the body in its seated pose, take the vertices at the height of the table top, arms left out, and move the seat back until the foremost one is 2 to 4 cm before the edge. Then draw the chair out until its back is behind the elbows (12 cm here).
 
 ## 2. Cutting a resting clip
 
