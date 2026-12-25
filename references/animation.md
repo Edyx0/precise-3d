@@ -32,7 +32,7 @@ One exception, made outside the game and once per body: a resting clip whose pal
 3. A turn clip plays whole. A half turn cut at 90 degrees stopped with a foot in the air. Use real quarter-turn clips for quarter turns, and walk other angles in a curve.
 4. Do not melt two poses into each other when limbs would cross (crossing the legs, hands going from knees to thighs). Give an order: body first, then the leg lifts and passes over the knee, arms last and one after the other.
 5. A walk starts by growing out of the standing pose. A separate "start walking" clip pulled the body back three frames at its join and then threw it forward.
-6. Stride length approaches its target softly (about 0.2 s). Growing at a constant rate and then stopping slowed the body by 8 mm in one frame.
+6. Stride length approaches its target softly (about 0.2 s). Growing at a constant rate and then stopping slowed the body by 8 mm in one frame. Let it change only while the feet pass each other. Still growing as a foot landed, it pushed the body on over the rear foot and held it back over the front one, and every walk began with a lunge: 1.7, then 0.4, then 1.4 m/s. After the change the hips fell from 1.5 to 0.75 m/s, about as in a steady step. Read the hips' speed over the ground here, not `jerk`.
 7. Stop on whichever foot fits. Tying the stop to one foot shortened the steps to 66 % and the walk turned into a shuffle.
 8. Turn on the engine's loop-pose setting for looping clips. A walk whose last pose missed its first by 3 mm ticked once per cycle.
 
