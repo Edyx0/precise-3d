@@ -36,6 +36,8 @@ Describe the elbow by **one angle** round the line from shoulder to wrist, measu
 - Worked out from a position, the elbow crossed to the other side of the body when the hand passed close to the shoulder: 17 cm in one frame.
 - Everybody who asks where the elbow is has to get the same limited answer: the search for a good elbow, the solver and the wrist. When only the solver was limited, the hand was turned wrong by the difference.
 - Turn the wrist against the elbow that **is there**, not the one that is wanted. Otherwise a resting hand rolls by a few degrees each time the search changes its mind.
+- A table top belongs in that search. A hand resting on the table says nothing about the elbow, and with two people at supper the upper arm hung 7.8 cm inside the wood. Add a cost for how far the elbow and the forearm lie under a surface they are above in plan: 3.5 cm were left, under the edge where nobody sees them.
+- Put a resting point in front of the shoulder. One that lay slightly behind it made the elbow jump 26 cm when the character leaned.
 
 ## Behind a cut
 
@@ -44,6 +46,8 @@ A character who is put somewhere behind a cut has to stand there from the first 
 - The hand lies on something the other arm carries. The coat goes with the arm, the arm with the body, the body after the hand. Run that circle until it rests **before** the first frame (16 rounds).
 - The animation layers got their weights one frame after the body was moved: the shoulders rose by 6 cm in the second frame.
 - The standing pose leaned on one leg and was drawn upright because the hands were busy: the hips slid 4 cm in a quarter of a second. Start upright when the hands have work.
+
+The jump to the resting state is only for what was ordered **with** the cut. An order that came a frame later was settled at once too, and the trunk leapt 13 cm to follow the arm.
 
 Check it by printing the hands for the first five frames after every cut. They should not move at all.
 
@@ -60,6 +64,8 @@ Three moves: to the opening, straight in, out again empty.
 ## From hand to hand
 
 One holds out, the other takes. Sending both hands to the same point put one through the other. The giver's hand goes out and stays; the taker's hand comes to the thing, from the side where the giver's fingers are not, and closes before the other opens. The taker uses the hand that is nearer or already raised.
+
+Two people sitting side by side, both looking ahead, have to cross their forearms for it: 5 to 7 cm inside each other here, whichever hand took. Cut instead. One holds the paper out, and in the next shot the other is looking at it in her own hand.
 
 ## Letting go
 
