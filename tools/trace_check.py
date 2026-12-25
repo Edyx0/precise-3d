@@ -4,6 +4,7 @@ The trace is a CSV with a header: a time column `t` (seconds) and, per point, th
 (hips, head, footL, footR, ...). Any other column (a knee angle in degrees, say) can be read with `rough`.
 
   trace_check.py jerk  TRACE POINT [--warn 3.5]         change of velocity from one frame to the next, in mm, scaled to 60 fps
+  trace_check.py shiver TRACE POINT [POINT ...] [--low 2.2] [--high 12]   trembling that never stops: its size (mm) and its beat
   trace_check.py calm  TRACE POINT [POINT ...] [--seconds 7]   the part of a clip where these points rest, for cutting an idle
   trace_check.py sync  TRACE TRACE [--up y]             do two people breathe and sway together (needs head and hips in both)
   trace_check.py rough TRACE COLUMN [--top 7]           how far each sample lies off a smooth curve through its neighbours
@@ -98,6 +99,24 @@ def opt(a, name, default):
     return type(default)(a[a.index(name) + 1]) if name in a else default
 
 
+def shiver(t, p, low=2.2, high=12.0, piece=3.0):
+    """Trembling in a body that should be still: the movement between `low` and `high` beats a second, per piece of 3 s. Returns the
+    median root mean square in mm and the strongest beat. The median, so that a few gestures in the trace do not count."""
+    rate = 60.0
+    n = int(piece * rate)
+    grid = np.arange(t[0], t[-1], 1 / rate)
+    assert len(grid) >= n, 'the trace is shorter than %.0f s' % piece
+    x = np.stack([np.interp(grid, t, p[:, k]) for k in range(3)], 1)
+    w, beat, ramp = np.hanning(n), np.fft.rfftfreq(n, 1 / rate), np.linspace(-1, 1, n)[:, None]
+    band = (beat >= low) & (beat <= high)
+    power = []
+    for i in range(0, len(x) - n + 1, int(rate)):
+        y = x[i:i + n] - x[i:i + n].mean(0)
+        y = y - ramp * (ramp * y).sum(0) / (ramp ** 2).sum()
+        power.append(2 * (np.abs(np.fft.rfft(y * w[:, None], axis=0)) ** 2).sum(1)[band] / (n * (w ** 2).sum()))
+    return np.median([v.sum() ** .5 for v in power]) * 1000, beat[band][np.median(power, 0).argmax()]
+
+
 def calm(t, points, seconds):
     """Where a clip rests: the window whose fastest half second is slowest, over all the points given. Returns its start, that speed (m/s) and the speed of every half second."""
     edges = np.arange(t[0], t[-1] + 1e-6, 0.5)
@@ -152,6 +171,11 @@ def main(a):
         start, worst, slices = calm(t, [point(d, n) for n in names], seconds)
         print('calmest %.1f s of %s: %.2f to %.2f s, fastest half second %.1f cm/s' % (seconds, ' '.join(names), start, start + seconds, worst * 100))
         print('cm/s per half second: ' + ' '.join('%.1f:%.0f' % (at, v * 100) for at, v in slices))
+    elif a[0] == 'shiver':
+        names = [n for n in a[2:] if n + '_x' in d]
+        for name in names:
+            size, beat = shiver(d['t'], point(d, name), opt(a, '--low', 2.2), opt(a, '--high', 12.0))
+            print('%-10s %.2f mm, strongest at %.1f a second' % (name, size, beat))
     elif a[0] == 'sync':
         e, up = load(a[2]), opt(a, '--up', 'y')
         c = sync(t, d['head_' + up] - d['hips_' + up], e['t'], e['head_' + up] - e['hips_' + up])
@@ -181,6 +205,10 @@ def selftest():
     assert spacing(np.array([10, 77, 144, 211])).startswith('every 67')
     assert spacing(np.array([120])).startswith('one or two')
     rest = np.stack([0.02 * np.sin(np.arange(1200) / 60.0), np.zeros(1200), np.where((np.arange(1200) > 200) & (np.arange(1200) < 500), 0.2 * np.sin(np.arange(1200) / 8.0), 0)], 1)
+    sway = np.stack([0.01 * np.sin(np.arange(1200) / 60.0 * 2), np.zeros(1200), np.zeros(1200)], 1)
+    shaken = sway + np.stack([0.0008 * np.sin(np.arange(1200) / 60.0 * 2 * np.pi * 3.5), np.zeros(1200), np.zeros(1200)], 1)
+    size, beat = shiver(np.arange(1200) / 60.0, shaken)
+    assert shiver(np.arange(1200) / 60.0, sway)[0] < 0.05 and abs(size - 0.566) < 0.06 and abs(beat - 3.5) < 0.2, (size, beat)   # slow sway is not trembling
     start, worst, _ = calm(np.arange(1200) / 60.0, [rest], 7)
     assert start >= 8 and worst < 0.03, 'the calm part starts after the gesture has ended'
     long = np.arange(1800) / 60.0

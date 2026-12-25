@@ -18,6 +18,8 @@ Library talk clips are mostly gestures with calm stretches between them. An idle
 - Measure the speed of both hands and the head per half second and take the calmest window: `tools/trace_check.py calm clip.csv handL handR head --seconds 7`.
 - One idle began in the tail of a movement. The body gave the same jerk every 7.5 s, once per loop.
 - A **pose** clip of two frames must not play. It looped thirty times a second and the hand that held a bottle trembled by 8 mm a frame; with the state's speed at 0 it was 0.2 mm.
+- A **short** seated loop trembles by itself. Ours was 1.17 s long. The recorded person's small unrest came round again and again, 3.2 to 3.8 times a second: 1.5 mm from end to end at the hips, 3 at the knees, 3 to 5 at the head. Talking gestures played over it, and the viewer called it stammering. Played at 0.15 of its speed it is a slow sway, and the hips went from 0.56 to 0.01 mm (`trace_check.py shiver`).
+- The same goes for the **standing** pose. A clip of two frames that differed by up to 5 mm at the head was looped every 1.03 s, so everybody who stood jumped back a little once a second. The engine's loop-pose setting closed the gap.
 
 ## 3. Hands that rest
 

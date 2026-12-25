@@ -20,6 +20,7 @@ Record the **raw** motion once (clip only, no corrections) next to the corrected
 
 ```sh
 python3 tools/trace_check.py jerk  run.csv hips          # shaking and pops
+python3 tools/trace_check.py shiver run.csv hips head # trembling that never stops
 python3 tools/trace_check.py rough run.csv kneeL --top 7 # a joint leaving its smooth curve
 python3 tools/trace_check.py slide run.csv footL         # travel of a planted foot per stance
 python3 tools/trace_check.py calm clip.csv handL handR   # the part of a clip to cut an idle from
@@ -45,6 +46,17 @@ Then look at **when** the peaks come:
 1. **Every step cycle** (every 67 frames on one walk): look in the loop first: the loop seam, a height table, the weight change.
 2. **Once or twice**: look at what changes at that moment, most often a join between two clips.
 3. **Irregular**: split the total into its parts (the clip alone, the height table alone, the foot correction alone) and measure each. That split found the culprit when one character shook and the others did not.
+
+### shiver: trembling that never stops
+
+`jerk` finds a jump and says little about a small tremble, because every step in it is tiny. `shiver` reads the movement between 2.2 and 12 beats a second in pieces of three seconds and takes the median, so a gesture now and then does not count.
+
+| Hips of a seated person | What it was |
+|---|---|
+| 0.5 to 0.6 mm at 3.2 to 3.8 a second | "they tremble when they sit and talk" |
+| 0.01 to 0.03 mm | still, after the clip was slowed down |
+
+If everybody in the scene trembles at nearly the same beat, look in the clip they share. Take the trace in the built program at its full frame rate: a film of 30 frames a second, checked for steps over 2 cm, showed none of this. A head that looks around on purpose reads 0.5 to 1 mm, so compare the hips first.
 
 ### rough: off the smooth curve
 
