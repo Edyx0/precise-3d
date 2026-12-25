@@ -72,6 +72,9 @@ Two people sitting side by side, both looking ahead, have to cross their forearm
 Photograph every hand that holds something from 45 cm away, twice: from the scene's camera and from the side. In the wide picture a fist around a ticket passes; from near it does not. What held up here:
 
 - **Paper and bills**: the paper lies between the thumb and the side of the index finger. The index finger follows the back of the paper, bent about 40 degrees at the knuckle and 45 in the middle. The other three stay half open. At 54 to 66 degrees and 68 to 76 they closed to a fist and the ticket seemed stuck to it.
+- **A pen**: the hand lies on the paper. Knuckles about 26 degrees higher than the wrist, the wrist 4 to 5 cm above the sheet, the pen at 55 to 60 degrees over the knuckle of the index finger. Pitched down from above, the wrist stood 15 cm up, and hand and forearm looked like one long arm.
+- **An open palm on a table**: with the elbow lying out, the wrist has to turn about 135 degrees before the palm looks up. A limit of 95 left the hand standing on its edge with the thumb in the air. Allow the larger turn for an empty, open hand only; the sleeve hides it.
+- **A hand laid in that palm**: level, palm down, with the flat fingers of a hand on a table. A grip made for a shoulder pushed the fingers 8 cm into the other hand.
 - **A screen turned by its side**: four nearly straight fingers flat on the back, the edge in the fork of the thumb, the thumb bent onto the front frame. Make the place a child of the screen, so the hand follows while it turns.
 - Measure from the shoulder to that edge before you blame the hand. Turned one way the edge was .89 m away and the arm could not reach it, turned the other way .53 m.
 - Between two ways of holding, limit how fast the wrist may turn (1000 degrees a second here). Without the limit a hand with a torch was thrown round in one picture, the fingertips by 17 cm.
