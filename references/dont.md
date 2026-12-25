@@ -18,6 +18,10 @@ The verdict that ended four rewritten versions: *"the more we change on top of t
 | Cut a half-turn clip at 90 degrees | feet "very elastic", legs through each other | the cut left a foot in the air | play turn clips whole; use quarter-turn clips |
 | Cross-fade into crossed legs | "like a fixed state fading in", legs through each other | a blend takes each joint the shortest way and knows nothing of what lies between | give the limbs an order: body, leg over the knee, arms last |
 | Keep a held object world-upright | "always vertical, not like it is gripped" | the hand turns, the object does not | the object lies in the fist and leans with it |
+| Push a hand out of things by the nearest way | "there are still hitches in the animation" | the hands trembled: the nearest way changes sides from frame to frame | one fixed way out per obstacle ([contact.md](contact.md)) |
+| Send two hands to the same point to hand something over | "hands and arms can still pass through things" | both arrive in the same place | one holds out, the other takes from its free side |
+| Put a thing into an inside pocket from above | "putting the ticket somewhere mostly looks wrong" | the hand stood in front of his face | across, from the front, long side first |
+| Let paper fall from the hand by its weight onto the table | found in the frames | it bounced off the fingers and was gone | let go just above, it lies there in a tenth of a second |
 | Lead the hand to the prop's own grip point | arm flailing after every touch | the target moves with the hand once the prop is taken | lead it to a fixed copy of the place |
 | Give everyone the same idle, or one breathing layer started together | "they all sway at the same time" | same clip, same start, same speed | another start and speed (0.9 to 1.1) per person |
 | Use a resting clip as it is on another build | "the hands stand in the air in a strange place" | palms 5 to 9 cm above the cloth | another clip whose hands touch, or the clip made again for that body, outside the game |

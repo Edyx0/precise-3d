@@ -95,6 +95,7 @@ Tuning by hand solves the seat. What it leaves are the jolts where a walk or a t
 | [references/dont.md](references/dont.md) | What was tried and rejected, what the reviewer said, why it failed, what replaced it |
 | [references/modelling.md](references/modelling.md) | From a drawn sheet to a head and a body |
 | [references/animation.md](references/animation.md) | Joins, walking, turning, sitting and props |
+| [references/contact.md](references/contact.md) | Hands and arms that do not go through things: contact limit, elbow, cuts, pockets, handing over |
 | [references/seated-scene.md](references/seated-scene.md) | People sitting and talking: seating, idles, hands that touch, looks, reactions, camera |
 | [references/face.md](references/face.md) | Face keys, expressions that come and go, speech from the written line |
 | [references/measure.md](references/measure.md) | What to record every frame and how to read it |
@@ -102,6 +103,7 @@ Tuning by hand solves the seat. What it leaves are the jolts where a walk or a t
 | [references/worker-brief.md](references/worker-brief.md) | Brief template for handing one head or body to a fresh agent |
 | [tools/sheet_tools.py](tools/sheet_tools.py) | Gridded crops of a drawing, drawing-and-model pairs, outline overlap, colour at named points |
 | [tools/trace_check.py](tools/trace_check.py) | Shaking, off-curve joints, planted-foot travel, the calm part of a clip and shared sway from a per-frame CSV |
+| [tools/contact.py](tools/contact.py) | The way out of a limb, a trunk or a seat, and a sweep that shows its hard edges |
 | [tools/face_keys.py](tools/face_keys.py) | Blender: adds eleven expression keys to a finished head, sized by its own mouth, brows and lids |
 | [tests/four-way](tests/four-way/README.md) | The comparison with Motion Ground: films, tables, harness |
 

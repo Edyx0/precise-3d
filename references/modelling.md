@@ -80,7 +80,7 @@ Look at the pictures, write down the three worst differences, fix exactly those,
 - The spine's curve comes from the profile view. Centring the side view makes the figure stand bolt upright.
 - The cuff closes over the wrist, or the hands look cut off from the arms.
 - Model the inside of the collar too. Without it the wall shows behind the neck when the head tilts forward.
-- A jacket worn over a shirt hides the shirt and arm faces under it, or they come through the cloth.
+- A jacket worn over a shirt hides the shirt and arm faces under it, or they come through the cloth. Check it bent forward too: standing up, a cardigan covered the nape; when she leaned over a table, 34 faces of skin came through the wool under the collar. Remove what no pose shows and keep every other point, weight and key as it was.
 - A first-person body is a job of its own: hide the new body in the player's view, take the visible arms from the same model, and light it correctly on the frame it appears.
 
 ## When it is done

@@ -1,0 +1,67 @@
+# Hands and arms that do not go through things
+
+A clip was recorded on another body, on another chair. Played on yours, the hands sink into the thighs, the forearm lies in the arm of the couch and a finger comes out on the other side. The reviewer: "hands and arms can still pass through things", and "putting the ticket somewhere mostly looks wrong".
+
+![Handing a ticket over and putting it into a pocket, before and after](../media/hands_before_after.jpg)
+
+## In this order
+
+1. **Measure what is inside what**, over the whole scene ([measure.md](measure.md), "Inside each other").
+2. **Change the clip where it does not fit at all.** One angry gesture had been recorded on a chair without arms; on the couch both hands went below the seat. It was used on one line. Another gesture, recorded on a sofa, took its place, and most of the worst readings were gone.
+3. **Then the limit below.** It moves a hand that is inside something by as much as it is inside. A hand that touches nothing is not touched. It is newer than the rest of this repository: checked in frames and by measurement, not yet accepted by the reviewer.
+
+## The limit
+
+After the clip and the feet, for each arm: a few round points on the forearm, the palm and the fingers, against the trunk, the other arm, the thighs and the seat. The wrist is moved by the way out, the elbow follows, the hand keeps its turn and the fingers keep their pose.
+
+The shapes can be simple: an oval trunk with a few measured girths per body, tapered rods for limbs, boxes for the seat, its back and its arms. Measure the boxes on the model. A box 2.6 cm lower than the real arm of the couch left the fingers in it.
+
+What made it stand still:
+
+| Rule | Without it |
+|---|---|
+| **One way out per obstacle, always the same.** Thigh and seat: up. The other arm: ahead. The trunk: away from it. | With "the nearest way out" a hand between thigh and armrest went to and fro. One scene had 322 jerks over 2 cm in 23,500 body frames; with everything on this page it had 11 in 27,400, and those were quick reaches, walking arms and a head going forward to stand up |
+| The way out grows from zero at the first touch and has no hard edge anywhere, below the hips too | a step of 2 to 8 cm as a point crossed the edge |
+| Take hold in about 0.1 s, let go in about 0.35 s | the hand dropped back and was lifted again |
+| At the narrow side of an armrest it has to be up at once (over 1 cm, not 3) | the fingers went down through the edge |
+| Arms crossed: a hand that is tucked **behind** the other arm stays there | pushed ahead, it went through that arm |
+| Off while the hand is on its way to something it has to touch, back in softly afterwards | it never arrived, or sank in again on the way home |
+
+Write the shapes as plain functions and sweep a point through them, a millimetre at a time. `python3 tools/contact.py selftest` does that for the ones in this repository, and `sweep` prints the way out so you can see an edge before anyone sees it on a character.
+
+## The elbow
+
+Describe the elbow by **one angle** round the line from shoulder to wrist, measured from where an arm hangs by itself. Keep it inside what a shoulder can do (here -45 to 95 degrees) and follow it softly.
+
+- Worked out from a position, the elbow crossed to the other side of the body when the hand passed close to the shoulder: 17 cm in one frame.
+- Everybody who asks where the elbow is has to get the same limited answer: the search for a good elbow, the solver and the wrist. When only the solver was limited, the hand was turned wrong by the difference.
+- Turn the wrist against the elbow that **is there**, not the one that is wanted. Otherwise a resting hand rolls by a few degrees each time the search changes its mind.
+
+## Behind a cut
+
+A character who is put somewhere behind a cut has to stand there from the first frame. Three things came late here, each for a few frames, and together they looked like a jolt:
+
+- The hand lies on something the other arm carries. The coat goes with the arm, the arm with the body, the body after the hand. Run that circle until it rests **before** the first frame (16 rounds).
+- The animation layers got their weights one frame after the body was moved: the shoulders rose by 6 cm in the second frame.
+- The standing pose leaned on one leg and was drawn upright because the hands were busy: the hips slid 4 cm in a quarter of a second. Start upright when the hands have work.
+
+Check it by printing the hands for the first five frames after every cut. They should not move at all.
+
+## Into a pocket
+
+Three moves: to the opening, straight in, out again empty.
+
+- The long side of the paper goes first, in line with the fingers. Held across, it went edge-on through the shirt beside the pocket.
+- Into the inside pocket of a jacket the hand goes **across**, from the front, a little downwards. From above, with a ticket in the fingers, the hand stood in front of his face.
+- Into a jacket that lies beside him the way in follows the forearm. A way in that asks more of the wrist than about 50 degrees turns the paper away from the opening.
+- The thing disappears when it is in, not after a fixed time. The sound belongs to that moment, and the shot waits for it, or the cut comes in the middle and the hand goes on in the next shot. Both read well. A thing that vanishes from an open hand does not.
+- A T-shirt has no inside pocket. Let the hand go down out of the picture instead.
+
+## From hand to hand
+
+One holds out, the other takes. Sending both hands to the same point put one through the other. The giver's hand goes out and stays; the taker's hand comes to the thing, from the side where the giver's fingers are not, and closes before the other opens. The taker uses the hand that is nearer or already raised.
+
+## Letting go
+
+- What falls to the floor falls by its weight. What is let go just over its place lies there after about a tenth of a second. With real weight, two dollar bills bounced off the fingers that dropped them and were gone.
+- A seated character who gets up in front of a table is carried forward by the clip, into the table. Stand him up behind a cut, beside the chair.

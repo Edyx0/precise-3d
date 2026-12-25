@@ -69,6 +69,18 @@ For an exported GLB walk, see [foot-slide.md](foot-slide.md).
 - **Seat.** Gap between hips and seat, rise and fall of the hips once seated, how far the soles leave the floor.
 - **Frame sheet.** A dump of 24 frames looked at one by one. A half-transparent doubled leg in a blurred frame means a jump inside that frame.
 
+## Inside each other
+
+"Hands to thighs" finds what you thought of. To find the rest, ask it of everything:
+
+1. While the scene plays, write down for about ten moments a second where each body's bones are and what is in the picture. Do nothing else then, so the run stays even.
+2. Afterwards put each moment back, and test points on the forearm, palm and fingers against the closed meshes of that body, of the others and of the furniture near it. Keep how deep, in what, and in which shot.
+3. Join neighbouring moments into one case: depth, length, limb, thing. Sort by depth times length and look at the pictures of the first ten.
+
+Traps: a thing that is held is always "inside" the hand, so leave it out. Clothes that are sewn on have no closed mesh of their own. And let the tool say how many moments it finished. One that had stopped with an error reported "nothing inside", and it was believed for an evening.
+
+Up to about 2 cm in cloth or a cushion looks like something soft. The same 2 cm in wood is seen.
+
 ## Order of work
 
 1. Trace first: a run can be measured in under a minute without recording pictures.

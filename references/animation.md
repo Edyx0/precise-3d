@@ -12,9 +12,9 @@ When a movement looks wrong, the order of things to change is:
 2. where two clips join,
 3. the route,
 4. the furniture,
-5. and only then, for the legs alone, a correction.
+5. and only then a correction: for the legs, and for a hand that is **inside** something ([contact.md](contact.md)).
 
-Never the pose of the arms, spine or head. If no clip fits, ask for one. Do not synthesise the motion.
+Never the pose of the spine or head, and never an arm that touches nothing. If no clip fits, ask for one. Do not synthesise the motion.
 
 One exception, made outside the game and once per body: a resting clip whose palms hang above the thighs on this build ([seated-scene.md](seated-scene.md), section 3). The trunk, the legs and the head stay the clip's own, and nothing is pulled while the game runs.
 
@@ -92,6 +92,8 @@ From [Motion](https://github.com/egebese/motion)'s stride study, and consistent 
 - Several people sitting and talking (where they sit, idles, resting hands, who looks at whom): [seated-scene.md](seated-scene.md).
 
 ## Hands and props
+
+Hands that sink into things, pockets, handing over and letting go: [contact.md](contact.md).
 
 - Grips fitted to the fingers are worth keeping. They are the one place where posing by hand was wanted.
 - For taking, putting and drinking, first look for a ready clip. Use the part of it that fits this body and lead the hand to the object only over the last moments before contact (0.35 s here).
