@@ -80,6 +80,8 @@ From [Motion](https://github.com/egebese/motion)'s stride study, and consistent 
 
 - When a route ends in a curve, keep the offset between the bent and the straight foot positions and let it melt over the next step. Dropped in one frame, both shoes jumped 5 mm.
 - After stopping, close the remaining distance with an eased glide (slow start, slow end), not at constant speed.
+- Lining up behind the mark, so that the last metre is straight, only works for somebody who comes from behind it. From the front she walked half a metre past the mark and back round in 0.7 s, and her leg was thrown round by 24 cm in one picture. If the way in and the wanted facing are more than about 120 degrees apart, stop on the mark and play a turn clip there.
+- The nearest walkable floor to a mark can lie behind a wall. The path then ends in the next room and the last step goes through the wall. Before using a sampled point, cast a line at chest height from the mark to it; if a wall is in between, there is no path, and she waits.
 - Approach a seat from however the character arrived, with one turn, then a short back step, then the sit clip. Leave room for that turn in front of the seat; without it the character passes through the furniture.
 
 ## Sitting

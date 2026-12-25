@@ -22,9 +22,9 @@ What made it stand still:
 |---|---|
 | **One way out per obstacle, always the same.** Thigh and seat: up. The other arm: ahead. The trunk: away from it. | With "the nearest way out" a hand between thigh and armrest went to and fro. One scene had 322 jerks over 2 cm in 23,500 body frames; with everything on this page it had 11 in 27,400, and those were quick reaches, walking arms and a head going forward to stand up |
 | The way out grows from zero at the first touch and has no hard edge anywhere, below the hips too | a step of 2 to 8 cm as a point crossed the edge |
-| Take hold in about 0.1 s, let go in about 0.35 s | the hand dropped back and was lifted again |
+| Take hold in about 0.1 s, let go in about 0.35 s, but in 0.1 s too when the hand is on its way to something it has to touch | the hand dropped back and was lifted again; let go slowly everywhere, it would arrive 3 to 4 cm beside its place |
 | At the narrow side of an armrest it has to be up at once (over 1 cm, not 3) | the fingers went down through the edge |
-| Arms crossed: a hand that is tucked **behind** the other arm stays there | pushed ahead, it went through that arm |
+| Folded arms are left to their clip. Each wrist is then near the other elbow (12 to 15 cm here; nobody else came under 24) | the tucked hand was pushed ahead, through the other forearm, and the upper hand hung in the air beside the arm it lies on |
 | Off while the hand is on its way to something it has to touch, back in softly afterwards | it never arrived, or sank in again on the way home |
 
 Write the shapes as plain functions and sweep a point through them, a millimetre at a time. `python3 tools/contact.py selftest` does that for the ones in this repository, and `sweep` prints the way out so you can see an edge before anyone sees it on a character.
@@ -53,7 +53,7 @@ Three moves: to the opening, straight in, out again empty.
 
 - The long side of the paper goes first, in line with the fingers. Held across, it went edge-on through the shirt beside the pocket.
 - Into the inside pocket of a jacket the hand goes **across**, from the front, a little downwards. From above, with a ticket in the fingers, the hand stood in front of his face.
-- Into a jacket that lies beside him the way in follows the forearm. A way in that asks more of the wrist than about 50 degrees turns the paper away from the opening.
+- Into a jacket that lies beside him the way in follows the forearm. A wrist bends about 50 degrees. Where the way in asks for more, the end of the paper starts 5 to 6 cm beside the opening: move the hand until the **end of the paper** is at the opening, half the way at a time (whole steps swing to and fro on a folded arm).
 - The thing disappears when it is in, not after a fixed time. The sound belongs to that moment, and the shot waits for it, or the cut comes in the middle and the hand goes on in the next shot. Both read well. A thing that vanishes from an open hand does not.
 - A T-shirt has no inside pocket. Let the hand go down out of the picture instead.
 
