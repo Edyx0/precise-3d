@@ -2,7 +2,7 @@
 
 An agent skill for building characters from measured drawings and for joining humanoid animation clips without foot slide, jolts or pops.
 
-It combines a production workflow, two Python measuring tools and filmed Unity comparisons. Developed in Unity 6 with Mixamo clips on humanoid characters built by script in Blender. Most of its rules replaced something that was tried and rejected; `references/dont.md` lists those.
+It combines a production workflow, four small Python tools and filmed Unity comparisons. Developed in Unity 6 with Mixamo clips on humanoid characters built by script in Blender. Most of its rules replaced something that was tried and rejected; `references/dont.md` lists those.
 
 ![Sitting down three ways](media/sit_down.gif)
 
@@ -34,6 +34,12 @@ It does not cover physics, uneven ground, crowds, or generating motion that no c
 Both heads were made after the same drawing. The one on the right followed the rules in [references/modelling.md](references/modelling.md).
 
 ![The first head and the final one from all sides](media/head_turn.gif)
+
+### A ticket from hand to hand
+
+![Handing a ticket over and putting it into a pocket, before and after](media/hands_before_after.jpg)
+
+Before, both hands went to the same point and through each other, and on its way to the inside pocket the hand crossed his face. [references/contact.md](references/contact.md) says what was changed.
 
 ### Around a seat
 
@@ -130,6 +136,7 @@ Reading a per-frame trace (`t`, then `NAME_x`, `NAME_y`, `NAME_z` per point, in 
 
 ```sh
 python3 tools/trace_check.py jerk  run.csv hips            # shaking and pops
+python3 tools/trace_check.py shiver run.csv hips head      # trembling that never stops
 python3 tools/trace_check.py rough run.csv kneeL --top 7   # a joint leaving its smooth curve
 python3 tools/trace_check.py slide run.csv toeL --usual    # travel of a planted foot per stance
 python3 tools/trace_check.py calm  clip.csv handL handR    # the part of a clip to cut an idle from

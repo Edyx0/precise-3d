@@ -112,6 +112,7 @@ Seen on this project; each is a place to look, not a rule.
 - When a body's rest pose changes, the engine keeps the old skeleton. Empty the avatar description in the import settings before re-importing.
 - An animator that culls when off screen applies no pose in a headless test. Set it to always animate.
 - Keep hand-set normals of skin and hair on export.
+- One skin cut into two meshes gets two ambient lights, because each renderer asks the light probes at its own middle. A bare forearm made of two meshes changed colour half way down, from 221 to 142 of 255, although points, normals and paint are equal along the cut. Give all meshes of a body one place to ask from (`Renderer.probeAnchor`, or the same point if your own code reads the probes).
 - Read which way a knee bends from where the foot points, not from the root's direction. Bodies modelled facing the other way bent backwards.
 - A body part that vanishes in a close-up has a bounding box that is too small.
 - Furniture is built to the body. Measure each character's seat height; here they sat at 36.7 cm and 39 cm.

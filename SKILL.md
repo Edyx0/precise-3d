@@ -43,7 +43,7 @@ Follow [references/animation.md](references/animation.md). The short form:
 
 ## Measuring
 
-[references/measure.md](references/measure.md) describes the per-frame trace and how to read it with `tools/trace_check.py` (`jerk`, `rough`, `slide`, `calm`, `sync`). Measure in seconds, render last.
+[references/measure.md](references/measure.md) describes the per-frame trace and how to read it with `tools/trace_check.py` (`jerk`, `shiver`, `rough`, `slide`, `calm`, `sync`). Measure in seconds, render last.
 
 For foot slide in an exported GLB walk, [references/foot-slide.md](references/foot-slide.md) explains how to use [Motion Ground](https://github.com/egebese/motion) as an inspector, and where it should not be trusted.
 
